@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un lugar para ti ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 20% 20%, #fffaf5, transparent 35%),
+    linear-gradient(135deg, #f9e9e6, #f4d9d7, #f8eee6);
+  font-family: Georgia, serif;
+  color: #885b61;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 65px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: -48px;
+  margin-bottom: 65px;
+  color: #b18487;
+}
+
+.scene {
+  position: relative;
+  width: 300px;
+  height: 210px;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.envelope {
+  position: absolute;
+  bottom: 0;
+  width: 300px;
+  height: 180px;
+  background: #d8b6a7;
+  border-radius: 3px;
+  box-shadow: 0 12px 25px #9d747333;
+}
+
+.letter {
+  position: absolute;
+  width: 270px;
+  height: 165px;
+  left: 15px;
+  bottom: 5px;
+  background: #fffaf2;
+  border: 1px solid #eadbd0;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: transform 1s .3s;
+  z-index: 2;
+}
+
+.letter p {
+  font-size: 35px;
+  color: #a95367;
+  margin: 0;
+  font-style: italic;
+}
+
+.letter span {
+  margin-top: 12px;
+  color: #c77d85;
+  font-size: 20px;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 105px solid #c99991;
+  transform-origin: top;
+  transition: transform .7s;
+  z-index: 5;
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  background: #d8b6a7;
+  clip-path: polygon(0 0, 50% 55%, 100% 0,
+    100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.heart {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 67px;
+  transform: translateX(-50%);
+  font-size: 28px;
+  color: #a94f60;
+  transition: opacity .3s;
+}
+
+.scene.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.scene.open .letter {
+  transform: translateY(-125px);
+}
+
+.scene.open .heart {
+  opacity: 0;
+}
+
+.hint {
+  margin-top: 35px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #a4777b;
+  text-align: center;
+}
+
+.decoration {
+  position: absolute;
+  color: #c78e94;
+  opacity: .65;
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.d1 { top: 15%; left: 12%; font-size: 22px; }
+.d2 { top: 25%; right: 13%; font-size: 17px; }
+.d3 { bottom: 17%; left: 17%; font-size: 18px; }
+.d4 { bottom: 22%; right: 15%; font-size: 24px; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+footer {
+  position: absolute;
+  bottom: 25px;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  color: #b58b91;
+  opacity: .8;
+  text-align: center;
+  padding: 0 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="decoration d1">♡</div>
+<div class="decoration d2">✧</div>
+<div class="decoration d3">♡</div>
+<div class="decoration d4">✦</div>
+
+<h1>Ven aquí siempre que lo necesites</h1>
+
+<p class="subtitle">UN PEQUEÑO LUGAR PARA TI</p>
+
+<div class="scene" id="scene" onclick="openLetter()">
+
+  <div class="envelope">
+
+    <div class="letter">
+      <p>Te amo</p>
+      <span>♡</span>
+    </div>
+
+    <div class="flap"></div>
+    <div class="front"></div>
+    <div class="heart">♥</div>
+
+  </div>
+</div>
+
+<p class="hint" id="hint">
+  Toca el sobre para abrirlo ♡
+</p>
+
+<footer>
+  Creada por Alice para Hiroshi ♡
+</footer>
+
+<script>
+function openLetter() {
+
+  const scene = document.getElementById("scene");
+  const hint = document.getElementById("hint");
+
+  scene.classList.toggle("open");
+
+  hint.textContent = scene.classList.contains("open")
+    ? "Toca nuevamente para cerrar ♡"
+    : "Toca el sobre para abrirlo ♡";
+
+}
+</script>
+
+</body>
+</html>
